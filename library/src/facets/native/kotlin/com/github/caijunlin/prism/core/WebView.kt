@@ -14,6 +14,7 @@ import android.webkit.WebResourceResponse
 import androidx.annotation.Keep
 import com.github.caijunlin.prism.bridge.VLCJSBridge
 import com.github.caijunlin.prism.callback.WebViewClient
+import com.github.caijunlin.prism.widget.SelectPopupDialog
 import com.github.caijunlin.prism.widget.WidgetManager
 import android.webkit.WebView as OWebView
 import android.webkit.WebViewClient as OWebViewClient
@@ -35,6 +36,7 @@ class WebView(
 
     init {
         setupView()
+        SelectPopupDialog(this)
         setupWebViewClient()
         applyScrollBehavior()
     }
@@ -329,7 +331,7 @@ class WebView(
                     }
                 }
             
-                var mutObserver = new MutationObserver(function (mutations) {
+                var mustObserver = new MutationObserver(function (mutations) {
                     mutations.forEach(function (mutation) {
                         if (mutation.type === 'childList') {
                             mutation.addedNodes.forEach(function (node) {
@@ -359,7 +361,7 @@ class WebView(
                 });
                 var mustConfig = {childList: true, subtree: true};
                 mustConfig.attributes = true;
-                mutObserver.observe(document.body, mustConfig);
+                mustObserver.observe(document.body, mustConfig);
                 scanExistingTags();
             })();
         """.trimIndent()
@@ -372,6 +374,9 @@ class WebView(
     override fun destroy() {
         this.isObserverInjected = false
         this.clearAnimation()
+        webViewClients.forEach {
+            it.destroy()
+        }
         webViewClients.clear()
         this.webChromeClient = null
         this.stopLoading()

@@ -38,7 +38,6 @@
 -keep class org.videolan.libvlc.RendererDiscoverer { *; }
 -keep class org.videolan.libvlc.MediaList { *; }
 -keep class org.videolan.libvlc.VLCObject { *; }
--keep class org.videolan.libvlc.interfaces.** { *; }
 
 # 保护所有包含了 native 方法的类和 native 方法本身不被混淆
 -keepclasseswithmembernames class org.videolan.libvlc.** {

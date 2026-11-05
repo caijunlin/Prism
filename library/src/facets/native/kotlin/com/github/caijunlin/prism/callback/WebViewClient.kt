@@ -42,6 +42,12 @@ open class WebViewClient : OWebViewClient() {
     }
 
     /**
+     * 销毁
+     */
+    open fun destroy() {
+    }
+
+    /**
      * 拦截 URL 加载
      * @param view WebView 实例
      * @param request 请求

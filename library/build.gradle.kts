@@ -1,4 +1,4 @@
-val versionName = "1.1.0"
+val versionName = "1.2.0"
 
 val jdkVersion = 21
 val flavors = listOf("x5", "native", "normal")
@@ -43,6 +43,7 @@ android {
             kotlin.srcDirs("src/facets/x5/kotlin", eglKotlinPath)
         }
         getByName("native") {
+            res.srcDir("src/facets/native/res")
             kotlin.srcDirs("src/facets/native/kotlin", eglKotlinPath)
         }
         getByName("normal") {
